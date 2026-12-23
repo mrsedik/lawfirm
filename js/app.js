@@ -115,6 +115,8 @@
       var main =
         '<div class="main">' +
           '<header class="topbar">' +
+            '<div class="demo-strip">' + UI.icon('alert', 14) +
+              '<span>نسخة تجريبية: البيانات كلها وهمية للعرض — ومحفوظة على المتصفح ده بس، مش بتتزامن بين الأجهزة. متسجلش بيانات موكلين حقيقيين.</span></div>' +
             '<div><div class="ttl" id="pg-title"></div><div class="crumb" id="pg-crumb"></div></div>' +
             '<div class="spacer"></div>' +
             '<div id="pg-actions" style="display:flex;gap:8px;align-items:center"></div>' +

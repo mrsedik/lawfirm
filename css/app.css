@@ -61,7 +61,15 @@ img{max-width:100%}
 .topbar{
   min-height:var(--topbar); background:#fff; border-bottom:1px solid var(--line);
   display:flex; align-items:center; gap:12px; padding:10px 24px; position:sticky; top:0; z-index:20;
+  flex-wrap:wrap; row-gap:10px;
 }
+.demo-strip{
+  flex:0 0 100%; display:flex; align-items:center; gap:8px;
+  margin:-10px -24px 0; padding:7px 24px;
+  background:var(--warn-soft); color:var(--warn); border-bottom:1px solid #F6DCC2;
+  font-size:12px; font-weight:600; line-height:1.5;
+}
+.demo-strip .ico{flex:none}
 .topbar .ttl{font-size:18px; font-weight:700; line-height:1.25}
 .topbar .crumb{font-size:11.5px; color:var(--ink3)}
 .topbar .spacer{margin-inline-start:auto}
@@ -231,6 +239,7 @@ select.fld{min-height:38px; padding:8px 11px}
 @media (max-width:1023px){
   .side{display:none}
   .topbar{padding:10px 14px; min-height:58px}
+  .demo-strip{margin:-10px -14px 0; padding:6px 14px; font-size:11px; align-items:flex-start}
   .topbar .ttl{font-size:16px}
   .content{padding:14px 14px 96px}
   .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}

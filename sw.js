@@ -1,5 +1,5 @@
 /* Service Worker — يخلي التطبيق يشتغل أوفلاين بعد أول تحميل */
-var CACHE = 'lawfirm-v1';
+var CACHE = 'lawfirm-v2';
 var ASSETS = [
   './',
   'index.html',
