@@ -181,9 +181,9 @@
       window.addEventListener('hashchange', function () { APP.render(); });
       /* service worker: يشتغل بعد أول تحميل، ويسيب الملفات المحلية زي ما هي */
       if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-        window.addEventListener('load', function () {
-          navigator.serviceWorker.register('sw.js').catch(function () {});
-        });
+        var reg = function () { navigator.serviceWorker.register('sw.js').catch(function () {}); };
+        if (document.readyState === 'complete') reg();
+        else window.addEventListener('load', reg);
       }
       document.addEventListener('online', function () { APP.render(); });
       document.addEventListener('offline', function () { APP.render(); });
