@@ -117,7 +117,7 @@
           '<header class="topbar">' +
             '<div class="demo-strip">' + UI.icon('alert', 14) +
               '<span>نسخة تجريبية: البيانات كلها وهمية للعرض — ومحفوظة على المتصفح ده بس، مش بتتزامن بين الأجهزة. متسجلش بيانات موكلين حقيقيين.</span></div>' +
-            '<div><div class="ttl" id="pg-title"></div><div class="crumb" id="pg-crumb"></div></div>' +
+            '<div class="tb-title"><div class="ttl" id="pg-title"></div><div class="crumb" id="pg-crumb"></div></div>' +
             '<div class="spacer"></div>' +
             '<div id="pg-actions" style="display:flex;gap:8px;align-items:center"></div>' +
             '<a class="iconbtn" href="#/settings" aria-label="الإعدادات" title="الإعدادات">' + UI.icon('gear', 18) + '</a>' +
