@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مكتب المحاماة — إدارة المكتب</title>
+<meta name="description" content="إدارة مكتب محاماة: موكلون، قضايا، جلسات، مستندات وأتعاب — يعمل على الجهاز بدون إنترنت.">
+<meta name="theme-color" content="#0C1A17">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مكتب المحاماة">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app" class="app" aria-live="polite"></div>
+<nav class="mnav" id="mnav" hidden></nav>
+<div id="toast"></div>
+<div id="modal-root"></div>
+<div id="print-root"></div>
+<noscript><p style="padding:24px;font-family:sans-serif">التطبيق محتاج JavaScript. فعّله وأعد تحميل الصفحة.</p></noscript>
+<script src="js/util.js"></script>
+<script src="js/db.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/ui.js"></script>
+<script>window.VIEWS=window.VIEWS||{};window.ACT=window.ACT||{};</script>
+<script src="js/print.js"></script>
+<script src="js/view-dashboard.js"></script>
+<script src="js/view-clients.js"></script>
+<script src="js/view-cases.js"></script>
+<script src="js/view-case-page.js"></script>
+<script src="js/view-hearings.js"></script>
+<script src="js/view-documents.js"></script>
+<script src="js/view-settings.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
