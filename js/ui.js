@@ -90,8 +90,8 @@
         footer: '<button class="btn" data-no>إلغاء</button>' +
                 '<button class="btn ' + (opts.danger ? 'danger' : 'primary') + '" data-yes>' + U.esc(opts.okText || 'تأكيد') + '</button>',
         onMount: function (overlay, close) {
-          overlay.querySelector('[data-yes]').onclick = function () { close(); resolve(true); };
-          overlay.querySelector('[data-no]').onclick = function () { close(); resolve(false); };
+          overlay.querySelector('[data-yes]').onclick = function () { resolve(true); close(); };
+          overlay.querySelector('[data-no]').onclick = function () { resolve(false); close(); };
           overlay.addEventListener('click', function (e) { if (e.target === overlay) resolve(false); });
         },
         onClose: function () { resolve(false); }
