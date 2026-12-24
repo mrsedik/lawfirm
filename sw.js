@@ -1,5 +1,5 @@
 /* Service Worker — يخلي التطبيق يشتغل أوفلاين بعد أول تحميل */
-var CACHE = 'lawfirm-v2';
+var CACHE = 'lawfirm-v3';
 var ASSETS = [
   './',
   'index.html',
@@ -40,7 +40,11 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+      /* امسح كاشات النسخ القديمة من التطبيق ده بس.
+         الدومين مشترك (mrsedik.github.io) مع تطبيقات تانية، فممنوع نمسح كاشاتها. */
+      return Promise.all(keys.filter(function (k) {
+        return k !== CACHE && k.indexOf('lawfirm-') === 0;
+      }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
