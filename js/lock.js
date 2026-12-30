@@ -12,13 +12,13 @@
     '#lock-root .lock-mark{width:52px;height:52px;border-radius:14px;background:#0F3D2E;color:#C8B273;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}' +
     '#lock-root h2{font-size:19px;margin:0 0 6px;color:#101c17}' +
     '#lock-root p.sub{font-size:12.5px;color:#6f6b60;line-height:1.7;margin:0 0 18px}' +
-    '#lock-root input.pin{width:100%;text-align:center;font-size:30px;letter-spacing:14px;padding:12px 0 12px 14px;border:1.5px solid #d9d4c7;border-radius:10px;font-family:inherit;direction:ltr;background:#fbfaf6}' +
+    '#lock-root input.pin{width:100%;height:56px;line-height:56px;text-align:center;font-size:24px;letter-spacing:12px;padding:0 0 0 12px;border:1.5px solid #d9d4c7;border-radius:10px;font-family:inherit;direction:ltr;background:#fbfaf6}' +
     '#lock-root input.pin:focus{outline:none;border-color:#1d6b4f;background:#fff}' +
     '#lock-root .err{color:#9b2c2c;font-size:12.5px;min-height:18px;margin-top:8px;font-weight:600}' +
     '#lock-root button.go{width:100%;margin-top:12px;padding:13px;border:none;border-radius:10px;background:#0F3D2E;color:#fff;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}' +
     '#lock-root button.go:disabled{opacity:.45}' +
     '#lock-root .warn{margin-top:16px;font-size:11.5px;color:#6f6b60;line-height:1.8;text-align:start;border-top:1px solid #eee;padding-top:12px}' +
-    '#lock-root .lbl{font-size:12px;font-weight:700;color:#6f6b60;text-align:start;display:block;margin:10px 0 4px}';
+    '#lock-root .lbl{font-size:12px;font-weight:700;color:#6f6b60;text-align:start;display:block;margin:12px 0 5px}';
 
   function injectStyle() {
     if (document.getElementById('lock-style')) return;
