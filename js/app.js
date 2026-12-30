@@ -115,8 +115,6 @@
       var main =
         '<div class="main">' +
           '<header class="topbar">' +
-            '<div class="demo-strip">' + UI.icon('alert', 14) +
-              '<span>نسخة تجريبية: البيانات كلها وهمية للعرض — ومحفوظة على المتصفح ده بس، مش بتتزامن بين الأجهزة. متسجلش بيانات موكلين حقيقيين.</span></div>' +
             '<div class="tb-row">' +
               '<div class="tb-title"><div class="ttl" id="pg-title"></div><div class="crumb" id="pg-crumb"></div></div>' +
               '<div id="pg-actions" style="display:flex;gap:8px;align-items:center;margin-inline-start:auto"></div>' +
@@ -151,6 +149,7 @@
       else location.hash = hash;
     },
     render: function () {
+      if (global.LOCK && !global.LOCK.unlocked()) return;
       if (!this.ready) return;
       var r = this.parseHash();
       var view = VIEWS[r.name] || VIEWS.dashboard;
@@ -167,7 +166,7 @@
   };
 
   /* ---------- boot ---------- */
-  function boot() {
+  function startApp() {
     DB.loadAll().then(function (data) {
       APP.data = data;
       var needsSeed = !data.meta.some(function (m) { return m.id === 'office'; });
@@ -201,6 +200,13 @@
   global.APP = APP;
   global.VIEWS = global.VIEWS || {};
   global.ACT = global.ACT || {};
+  function boot() {
+    if (global.LOCK && !global.LOCK.unlocked()) {
+      global.LOCK.gate(startApp);
+      return;
+    }
+    startApp();
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })(window);

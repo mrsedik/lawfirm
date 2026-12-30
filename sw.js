@@ -1,5 +1,5 @@
 /* Service Worker — يخلي التطبيق يشتغل أوفلاين بعد أول تحميل */
-var CACHE = 'lawfirm-v3';
+var CACHE = 'lawfirm-v4';
 var ASSETS = [
   './',
   'index.html',
@@ -18,6 +18,7 @@ var ASSETS = [
   'js/view-hearings.js',
   'js/view-documents.js',
   'js/view-settings.js',
+  'js/lock.js',
   'js/app.js',
   'fonts/cairo-arabic-400.woff2',
   'fonts/cairo-latin-400.woff2',

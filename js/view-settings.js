@@ -62,13 +62,23 @@
         '<div style="margin-top:12px"><button class="btn" id="install-btn">تثبيت التطبيق</button></div>' +
         '</div></div>';
 
+      var pinCard = '<div class="card"><div class="hd"><h3>قفل الدخول (PIN)</h3><span class="tag">حماية للجهاز</span></div><div class="bd">' +
+        '<p style="font-size:13px;color:var(--ink2);line-height:1.8">التطبيق بيطلب ٤ أرقام في كل مرة تفتحه. القفل ده <b>حماية للجهاز</b> من أي حد يفتح التطبيق — البيانات نفسها <b>مش مشفّرة</b>، ولسه محفوظة على المتصفح ده بس ومش بتتزامن بين الأجهزة. <b>ولو نسيت الرقم مفيش استرجاع</b>: هتحتاج تمسح بيانات المتصفح وتفقد البيانات، فخُد نسخة احتياطية بانتظام.</p>' +
+        '<div class="form-grid" style="margin-top:12px">' +
+          UI.field({ label: 'الرقم الحالي', name: 'oldPin', type: 'password', inputmode: 'numeric', placeholder: '••••' }) +
+          UI.field({ label: 'الرقم الجديد', name: 'newPin', type: 'password', inputmode: 'numeric', placeholder: '••••' }) +
+          UI.field({ label: 'تأكيد الرقم الجديد', name: 'newPin2', type: 'password', inputmode: 'numeric', placeholder: '••••' }) +
+        '</div>' +
+        '<div style="margin-top:12px"><button class="btn primary" id="change-pin">تغيير الرقم</button></div>' +
+        '</div></div>';
+
       var about = '<div class="card"><div class="bd"><div class="note">النسخة 1.0 · تطبيق ويب واحد، بيانات محلية على الجهاز، مفيش سيرفر ولا حساب. ' +
         'لو مسحت بيانات المتصفح هتضيع البيانات — اعمل نسخة احتياطية بانتظام.</div></div></div>';
 
       return {
         title: 'الإعدادات',
         crumb: 'بيانات المكتب · النسخة الاحتياطية · التثبيت',
-        html: '<div class="col">' + officeCard + backupCard + dataCard + installCard + about + '</div>',
+        html: '<div class="col">' + officeCard + pinCard + backupCard + dataCard + installCard + about + '</div>',
         mount: function (root) {
           root.querySelector('#save-office').onclick = function () {
             var v = UI.readForm(root);
@@ -175,6 +185,13 @@
                   APP.render();
                 });
             });
+          };
+
+          root.querySelector('#change-pin').onclick = function () {
+            var v = UI.readForm(root);
+            LOCK.change(String(v.oldPin || '').trim(), String(v.newPin || '').trim(), String(v.newPin2 || '').trim())
+              .then(function () { UI.toast('تم تغيير رقم القفل', 'ok'); APP.render(); })
+              .catch(function (e) { UI.toast((e && e.message) || 'مش قادر أغيّر الرقم', 'bad'); });
           };
 
           root.querySelector('#install-btn').onclick = function () {
